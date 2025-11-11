@@ -10,7 +10,20 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npm install
    ```
 
-2. Start the app
+2. Configure the backend URL
+
+   The mobile app consumes the TurnOn backend through the `EXPO_PUBLIC_API_URL`
+   environment variable. For local and QA testing we currently tunnel the API
+   with ngrok:
+
+   ```bash
+   export EXPO_PUBLIC_API_URL="https://e25c26cbf341.ngrok-free.app"
+   ```
+
+   > Tip: add this variable to your shell profile or to your EAS Build secrets
+   > so it is always available during builds.
+
+3. Start the app
 
    ```bash
    npx expo start
