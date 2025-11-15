@@ -1,12 +1,12 @@
 import { authService, MagicLinkVerifyResponse } from '@/services/authService';
 import { router } from 'expo-router';
 import React, {
-    createContext,
-    ReactNode,
-    useCallback,
-    useContext,
-    useEffect,
-    useState,
+  createContext,
+  ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
 } from 'react';
 
 interface AuthContextType {
@@ -33,13 +33,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setIsAuthenticated(true);
           setTurnId(storedTurnId);
           // Redirect to turn details screen
-          router.replace('/misturnos');
+          router.replace('/screens/my-turns');
         } else {
           setIsAuthenticated(false);
           setTurnId(null);
         }
       } catch (error) {
-        console.error('Error checking auth:', error);
         setIsAuthenticated(false);
         setTurnId(null);
       } finally {
@@ -59,7 +58,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // Redirect to turn details screen
       router.replace('/misturnos');
     } catch (error) {
-      console.error('Error verifying magic link:', error);
       throw error;
     }
   }, []);
@@ -71,7 +69,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setTurnId(null);
       router.replace('/');
     } catch (error) {
-      console.error('Error logging out:', error);
     }
   }, []);
 

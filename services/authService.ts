@@ -17,11 +17,6 @@ export interface MagicLinkVerifyResponse {
   estimatedWaitTime?: number;
 }
 
-export interface PatientData {
-  name: string;
-  email?: string;
-  phone?: string;
-}
 
 class AuthService {
   /**
@@ -62,7 +57,7 @@ class AuthService {
       await AsyncStorage.setItem(config.storage.authToken, data.token);
       await AsyncStorage.setItem(config.storage.turnId, data.turnId.toString());
       
-      const patientData: PatientData = {
+      const patientData = {
         name: data.patientName,
         email: data.patientEmail,
         phone: data.patientPhone,
@@ -72,7 +67,6 @@ class AuthService {
         JSON.stringify(patientData)
       );
     } catch (error) {
-      console.error('Error saving auth data:', error);
       throw new Error('Error al guardar los datos de autenticación');
     }
   }
@@ -84,7 +78,6 @@ class AuthService {
     try {
       return await AsyncStorage.getItem(config.storage.authToken);
     } catch (error) {
-      console.error('Error getting auth token:', error);
       return null;
     }
   }
@@ -97,23 +90,10 @@ class AuthService {
       const turnId = await AsyncStorage.getItem(config.storage.turnId);
       return turnId ? parseInt(turnId, 10) : null;
     } catch (error) {
-      console.error('Error getting turn ID:', error);
       return null;
     }
   }
 
-  /**
-   * Gets the stored patient data
-   */
-  async getPatientData(): Promise<PatientData | null> {
-    try {
-      const data = await AsyncStorage.getItem(config.storage.patientData);
-      return data ? JSON.parse(data) : null;
-    } catch (error) {
-      console.error('Error getting patient data:', error);
-      return null;
-    }
-  }
 
   /**
    * Checks if user is authenticated
@@ -134,7 +114,6 @@ class AuthService {
         config.storage.patientData,
       ]);
     } catch (error) {
-      console.error('Error clearing auth data:', error);
     }
   }
 

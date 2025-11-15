@@ -1,11 +1,11 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import {
-    ActivityIndicator,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 
 import { useAuth } from '@/contexts/AuthContext';
@@ -31,7 +31,6 @@ export default function MagicLinkVerifyScreen() {
     hasStarted.current = true;
 
     verifyMagicLink(tokenValue).catch((err) => {
-      console.error('Error verifying magic link (route):', err);
       const message =
         err instanceof Error
           ? err.message

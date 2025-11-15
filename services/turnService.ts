@@ -19,9 +19,7 @@ export interface TurnDetails {
 }
 
 class TurnService {
-  /**
-   * Fetches turn details from the backend
-   */
+
   async getTurnDetails(turnId: number): Promise<TurnDetails> {
     try {
       const authHeader = await authService.getAuthHeader();

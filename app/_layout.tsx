@@ -7,28 +7,17 @@ import { Alert } from 'react-native';
 import 'react-native-reanimated';
 
 import SplashScreen from '@/components/splash-screen';
-import { AuthProvider, useAuth } from '@/contexts/AuthContext';
+import { AuthProvider } from '@/contexts/AuthContext';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
 function RootLayoutNav() {
   const colorScheme = useColorScheme();
-  const { verifyMagicLink } = useAuth();
 
   useEffect(() => {
     const handleDeepLink = ({ url }: { url: string }) => {
-      console.log('Deep link received:', url);
-
       try {
         const { path, queryParams } = Linking.parse(url);
         const token = queryParams?.token as string | undefined;
-
-        if (path === 'auth/verify' && token) {
-          router.replace({
-            pathname: '/auth/verify',
-            params: { token },
-          });
-          return;
-        }
 
         if (token) {
           router.replace({
@@ -43,7 +32,6 @@ function RootLayoutNav() {
           'No se encontró un token en el enlace recibido. Por favor, solicita uno nuevo.'
         );
       } catch (error) {
-        console.error('Error handling deep link:', error);
         Alert.alert(
           'Error',
           error instanceof Error
@@ -53,10 +41,8 @@ function RootLayoutNav() {
       }
     };
 
-    // Handler para deep links cuando la app está abierta
     const subscription = Linking.addEventListener('url', handleDeepLink);
 
-    // Verificar si la app se abrió desde un deep link
     Linking.getInitialURL().then((url) => {
       if (url) {
         handleDeepLink({ url });
@@ -66,13 +52,15 @@ function RootLayoutNav() {
     return () => {
       subscription.remove();
     };
-  }, [verifyMagicLink]);
+  }, []);
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack>
         <Stack.Screen name="index" options={{ headerShown: false }} />
         <Stack.Screen name="misturnos" options={{ headerShown: false }} />
+        <Stack.Screen name="screens/welcome" options={{ headerShown: false }} />
+        <Stack.Screen name="screens/my-turns" options={{ headerShown: false }} />
         <Stack.Screen name="auth/verify" options={{ headerShown: false }} />
         <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
       </Stack>
